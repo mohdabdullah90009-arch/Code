@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Zia Bhaiya!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #fff9f0 0%, #ffbb33 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(211, 84, 0, 0.2);
+            border: 4px solid #f39c12;
+            max-width: 450px;
+            z-index: 10;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        h1 {
+            color: #d35400;
+            margin: 10px 0;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        h2{
+            color: #e67e22 ;
+            margin: 5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hidden-message {
+            display: none;
+            color: #e67e22;
+            font-size: 1.3rem;
+            margin-top: 20px;
+            line-height: 1.6;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .btn {
+            background: #d35400;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn:hover {
+            background: #e67e22;
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            top: -20px;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+    
+    <audio id="birthdaySong" >
+        <source src="https://mr-jat.in/dlod/6051?&volume=75&showstop=1&showvolume=1" type="audio/mpeg">
+    </audio>
+   
+
+    <div class="card" id="card">
+        <div style="font-size: 5rem; margin-bottom: 10px;">🎂</div>
+        <h1>Zia Bhaiya</h1>
+        <h2>From: Mohammad Abdullah </h2>
+        <button class="btn" id="revealBtn" onclick="revealSurprise()">Click for a Surprise! 🎵</button>
+        
+        <div class="hidden-message" id="message">
+            <h2 style="color: #c0392b;">Happy Birthday!</h2>
+            <p>"Wishing you a day filled with laughter, a year filled with success, and a life filled with love."</p>
+            <div style="font-size: 3rem;">🎉🎈✨</div>
+            <button class="btn" id="btn1" onclick="stopAudio(birthdaySong)">Stop Music</button>
+        </div>
+    </div>
+
+    <script>
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                let confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = ['#ff9900', '#f1c40f', '#e67e22', '#ffcc33', '#e74c3c'][Math.floor(Math.random() * 5)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.delay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+            }
+        }
+
+        function revealSurprise() {
+            // Play Audio
+            var song = document.getElementById('birthdaySong');
+            song.play();
+            
+            // UI Changes
+            document.getElementById('message').style.display = 'block';
+            document.getElementById('revealBtn').style.display = 'none';
+            document.getElementById('card').style.transform = 'scale(1.05)';
+            document.body.style.background = "radial-gradient(circle, #fff4e1 0%, #ff9900 100%)";
+            
+            
+            createConfetti();
+            //Stop Audio
+           // Select the button and the audio
+           const stopBtn = document.getElementById('btn1');
+           const audio = document.getElementById('birthdaySong');
+           
+
+           // When Button 1 is clicked...
+            stopBtn.addEventListener("click"), function() {
+    
+           // IF the audio is NOT paused (it's playing) OR it's not at the start
+           if (!audio.paused || audio.currentTime > 0) {
+           audio.pause('birthdaySong');         // Stop the sound
+           audio.currentTime = 0; // Reset to 0:00
+           alert("Audio Stopped!");
+           print("Not Working")
+                
+            }
+
+         }
+        }; 
+            
+            
+        
+    
+    </script>
+</body>
+</html>
+            
